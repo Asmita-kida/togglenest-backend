@@ -1,12 +1,11 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-// Import all your page components with their EXACT file names
 import LandingPage from './pages/LandingPage'; 
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
-import Dashboard from './pages/DashboardPage';       // <-- Uses DashboardPage.jsx
-import KanbanPage from './pages/KanbanBoardPage';   // <-- Uses KanbanBoardPage.jsx
+import Dashboard from './pages/DashboardPage';      
+import KanbanBoard from './pages/KanbanBoard';   
 import ProjectsPage from './pages/ProjectsPage';    
 import TeamPage from './pages/TeamPage';            
 import SettingsPage from './pages/SettingsPage';    
@@ -44,7 +43,7 @@ const App = () => {
                 <Route path="/settings" element={<PrivateRoute element={<SettingsPage />} />} />
                 
                 {/* Dynamic Route for Kanban Board (Handles paths like /projects/99/kanban) */}
-                <Route path="/projects/:projectId/kanban" element={<PrivateRoute element={<KanbanPage />} />} />
+                <Route path="/kanban/:projectId" element={<PrivateRoute element={<KanbanBoard />} />} />
                 
                 {/* 3. Fallback Route: Redirects all unknown paths to the Landing Page */}
                 <Route path="*" element={<Navigate to="/" replace />} />

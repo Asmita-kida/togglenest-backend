@@ -12,29 +12,56 @@ const SignupPage = () => {
     const [confirmPassword, setConfirmPassword] = React.useState('');
     const [error, setError] = React.useState('');
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        setError('');
+    // const handleSubmit = (e) => {
+    //     e.preventDefault();
+    //     setError('');
         
-        if (!name || !email || !password || !confirmPassword) {
-            setError('All fields are required.');
-            return;
-        }
-        if (password !== confirmPassword) {
-            setError('Passwords do not match.');
-            return;
-        }
+    //     if (!name || !email || !password || !confirmPassword) {
+    //         setError('All fields are required.');
+    //         return;
+    //     }
+    //     if (password !== confirmPassword) {
+    //         setError('Passwords do not match.');
+    //         return;
+    //     }
         
-        // --- SIGNUP LOGIC (MOCK) ---
-        // 1. API call to register user
-        // 2. On SUCCESS: Log the user in (setting a token/session) and then navigate.
+    //     // --- SIGNUP LOGIC (MOCK) ---
+    //     // 1. API call to register user
+    //     // 2. On SUCCESS: Log the user in (setting a token/session) and then navigate.
         
-        console.log('Attempting signup with:', { name, email });
+    //     console.log('Attempting signup with:', { name, email });
 
-        // MOCK SUCCESS: Redirect to dashboard
-        navigate('/dashboard'); 
+    //     // MOCK SUCCESS: Redirect to dashboard
+    //     navigate('/dashboard'); 
         
-    };
+    // };
+    const handleSubmit = async (e) => {
+  e.preventDefault();
+  setError('');
+
+  if (password !== confirmPassword) {
+    setError("Passwords do not match");
+    return;
+  }
+
+  try {
+    const res = await fetch("http://localhost:5000/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, password })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.message);
+
+    localStorage.setItem("token", data.token);
+    navigate("/dashboard");
+
+  } catch (err) {
+    setError(err.message);
+  }
+};
 
     return (
         <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#F9FAFB' }}>

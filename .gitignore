@@ -1,0 +1,10 @@
+# Ignore frontend dependencies
+node_modules/
+
+# Ignore backend dependencies and secrets
+backend/node_modules/
+backend/.env
+
+# Ignore build files
+dist/
+build/

@@ -1,0 +1,8 @@
+# Ignore the secret environment variables
+.env
+
+# Ignore the heavy library folders
+node_modules/
+
+# Ignore system files
+.DS_Store
